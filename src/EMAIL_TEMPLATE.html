@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify your EventHub account</title>
+    <style>
+        /* Reset styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background-color: #f5f5f5;
+        }
+        
+        /* Container */
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #009B4D 0%, #00C55E 100%);
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .logo {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            color: #FAF5E9;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Content */
+        .content {
+            padding: 40px;
+            background-color: #ffffff;
+        }
+        
+        .greeting {
+            font-size: 20px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-text {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+        
+        .community-name {
+            color: #009B4D;
+            font-weight: 600;
+        }
+        
+        .instruction {
+            font-size: 16px;
+            color: #666666;
+            margin: 25px 0;
+            line-height: 1.5;
+        }
+        
+        /* Verification Code */
+        .code-container {
+            background-color: #FAF5E9;
+            border: 2px solid #009B4D;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .code-label {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .verification-code {
+            font-size: 32px;
+            font-weight: 700;
+            color: #009B4D;
+            letter-spacing: 8px;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 10px;
+        }
+        
+        .code-expiry {
+            font-size: 12px;
+            color: #999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        /* Warning */
+        .warning {
+            background-color: #FFF9E6;
+            border-left: 4px solid #FFCC00;
+            padding: 15px 20px;
+            margin: 25px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning-text {
+            font-size: 14px;
+            color: #8B6914;
+            margin: 0;
+        }
+        
+        /* Ignore section */
+        .ignore-section {
+            background-color: #F8F9FA;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        
+        .ignore-text {
+            font-size: 14px;
+            color: #666666;
+            margin: 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #FAF5E9;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid #E5E0D7;
+        }
+        
+        .footer-signature {
+            font-size: 16px;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        
+        .footer-team {
+            font-size: 14px;
+            color: #009B4D;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .footer-divider {
+            height: 1px;
+            background-color: #E5E0D7;
+            margin: 20px 0;
+        }
+        
+        .footer-branding {
+            font-size: 18px;
+            font-weight: 600;
+            color: #009B4D;
+            margin-bottom: 5px;
+        }
+        
+        .footer-tagline {
+            font-size: 12px;
+            color: #666666;
+            font-style: italic;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-container {
+                margin: 10px;
+                border-radius: 0;
+            }
+            
+            .header, .content, .footer {
+                padding: 25px 20px;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+            
+            .greeting {
+                font-size: 18px;
+            }
+            
+            .verification-code {
+                font-size: 28px;
+                letter-spacing: 6px;
+            }
+        }
+        
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .email-container {
+                background-color: #2a2a2a;
+            }
+            
+            .content {
+                background-color: #2a2a2a;
+            }
+            
+            .greeting, .welcome-text {
+                color: #FAF5E9;
+            }
+            
+            .instruction {
+                color: #a0a0a0;
+            }
+            
+            .code-container {
+                background-color: #3a3a3a;
+                border-color: #00C55E;
+            }
+            
+            .verification-code {
+                color: #00C55E;
+            }
+            
+            .footer {
+                background-color: #3a3a3a;
+            }
+            
+            .footer-signature {
+                color: #FAF5E9;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">EventHub</div>
+            <div class="tagline">Bringing Communities Together</div>
+        </div>
+        
+        <!-- Content -->
+        <div class="content">
+            <div class="greeting">Hi {{user_name}},</div>
+            
+            <div class="welcome-text">
+                Welcome to <span class="community-name">{{community_name}}</span>! 🎉
+            </div>
+            
+            <div class="instruction">
+                Please verify your email address to complete your registration and start creating amazing community events.
+            </div>
+            
+            <!-- Verification Code -->
+            <div class="code-container">
+                <div class="code-label">Your Verification Code</div>
+                <div class="verification-code">{{verification_code}}</div>
+                <div class="code-expiry">
+                    ⏰ This code will expire in 5 minutes
+                </div>
+            </div>
+            
+            <!-- Warning -->
+            <div class="warning">
+                <p class="warning-text">
+                    <strong>Important:</strong> This code is time-sensitive and will expire in 5 minutes. 
+                    Please complete your verification promptly.
+                </p>
+            </div>
+            
+            <!-- Ignore Section -->
+            <div class="ignore-section">
+                <p class="ignore-text">
+                    If you didn't create an account with EventHub, please ignore this email. 
+                    Your email address will not be used for anything further.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-signature">Best regards,</div>
+            <div class="footer-team">The EventHub Team</div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-branding">EventHub</div>
+            <div class="footer-tagline">Bringing Communities Together</div>
+        </div>
+    </div>
+</body>
+</html>
